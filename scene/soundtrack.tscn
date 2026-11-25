@@ -1,9 +1,23 @@
 [gd_scene format=3 uid="uid://bodbhl813ctij"]
 
-[ext_resource type="AudioStream" uid="uid://8bejxemuln7y" path="res://asset/theme-beat_em_up.mp3" id="1_nr1y7"]
+[ext_resource type="AudioStream" uid="uid://cedeogswhne52" path="res://asset/ost-main_theme-bass.mp3" id="1_v8deh"]
+[ext_resource type="AudioStream" uid="uid://0a6lvxpmgoeb" path="res://asset/ost-main_theme-drums.mp3" id="2_4je1s"]
+[ext_resource type="AudioStream" uid="uid://5lm71y7eb0w6" path="res://asset/ost-main_theme-melody.mp3" id="3_6tkju"]
+[ext_resource type="Script" uid="uid://dgibh7t1nx550" path="res://script/soundtrack.gd" id="4_4je1s"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_5031t"]
+stream_count = 3
+stream_0/stream = ExtResource("1_v8deh")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("2_4je1s")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("3_6tkju")
+stream_2/volume = 0.0
 
 [node name="Soundtrack" type="AudioStreamPlayer" unique_id=1889059841]
-stream = ExtResource("1_nr1y7")
+stream = SubResource("AudioStreamSynchronized_5031t")
 autoplay = true
 bus = &"Soundtrack"
-parameters/looping = true
+script = ExtResource("4_4je1s")
+drums_index = 1
+melody_index = 2

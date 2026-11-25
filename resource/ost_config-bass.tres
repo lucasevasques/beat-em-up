@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundtrackConfig" format=3 uid="uid://dsu20ybcrpknk"]
+
+[ext_resource type="Script" uid="uid://b4qxotmut84dg" path="res://script/soundtrack_config.gd" id="1_2w8t1"]
+
+[resource]
+script = ExtResource("1_2w8t1")
+config_name = &"bass_only"
+drums_volume = -60.0
+melody_volume = -60.0
+metadata/_custom_type_script = "uid://b4qxotmut84dg"

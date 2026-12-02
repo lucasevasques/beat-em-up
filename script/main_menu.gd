@@ -13,7 +13,7 @@ func _ready() -> void:
 
 	
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://scene/gym.tscn")
+	get_tree().change_scene_to_file("res://scene/stage_01.tscn")
 
 
 func _on_fullscreen_pressed() -> void:

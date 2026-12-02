@@ -8,6 +8,7 @@ var current_horde_size: int = -1
 
 
 func _on_camera_path_stopped() -> void:
+	print(current_horde)
 	current_horde_size = 0
 	
 	for i in get_children():

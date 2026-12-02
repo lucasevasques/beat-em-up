@@ -9,7 +9,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _ready() -> void:
 	AudioServer.set_bus_volume_linear(1, 1.0)
-	
+	$VBoxContainer/Play.grab_focus()
+
 	
 func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/gym.tscn")

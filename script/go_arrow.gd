@@ -25,3 +25,7 @@ func _on_camera_path_moved() -> void:
 
 func _on_camera_path_changed() -> void:
 	hide()
+
+
+func _on_camera_path_stopped() -> void:
+	pass # Replace with function body.

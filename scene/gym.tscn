@@ -237,7 +237,7 @@ collision_layer = 128
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraPath/CameraTarget/Camera2D/CameraBounds" unique_id=136946384]
-position = Vector2(-375.75, 15)
+position = Vector2(-375.75, 31)
 shape = SubResource("RectangleShape2D_0yc80")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraPath/CameraTarget/Camera2D/CameraBounds" unique_id=1981145666]

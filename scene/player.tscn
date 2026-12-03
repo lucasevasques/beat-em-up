@@ -4,7 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://clpcom1m2qkx0" path="res://icon.svg" id="1_xo3ru"]
 [ext_resource type="Texture2D" uid="uid://b5nha6w8mtsj1" path="res://asset/fighter_c.png" id="2_ct4mp"]
 [ext_resource type="Script" uid="uid://d0f5612btxi1s" path="res://script/entity_component.gd" id="3_fvtld"]
+[ext_resource type="AudioStream" uid="uid://gstml5mo4e28" path="res://asset/sfx-cement_step-01.mp3" id="5_bup7g"]
 [ext_resource type="AudioStream" uid="uid://x40pnekm41qj" path="res://asset/sfx-cement_step-03.mp3" id="5_s4jxa"]
+[ext_resource type="AudioStream" uid="uid://7jhvduh65gtj" path="res://asset/sfx-cement_step-02.mp3" id="6_4ja17"]
+[ext_resource type="AudioStream" uid="uid://okkr0ur5solo" path="res://asset/sfx-cement_step-11.mp3" id="7_v4iqv"]
+[ext_resource type="AudioStream" uid="uid://d2ekqd34gbpuk" path="res://asset/sfx-cement_step-12.mp3" id="8_42h83"]
+[ext_resource type="AudioStream" uid="uid://cg5hd7yvfgtsj" path="res://asset/sfx-cement_step-04.mp3" id="10_iuf2t"]
+[ext_resource type="AudioStream" uid="uid://d0xegi1qrsqp3" path="res://asset/sfx-cement_step-05.mp3" id="11_jrjdb"]
+[ext_resource type="AudioStream" uid="uid://do70jpbf654jm" path="res://asset/sfx-cement_step-06.mp3" id="12_kk4ol"]
+[ext_resource type="AudioStream" uid="uid://c8b8m8lrjf887" path="res://asset/sfx-cement_step-07.mp3" id="13_4reak"]
+[ext_resource type="AudioStream" uid="uid://ba26xnximq5rm" path="res://asset/sfx-cement_step-08.mp3" id="14_wt23p"]
+[ext_resource type="AudioStream" uid="uid://cilslc6jk8jhd" path="res://asset/sfx-cement_step-09.mp3" id="15_k8m7u"]
+[ext_resource type="AudioStream" uid="uid://bbotdog2o4h1p" path="res://asset/sfx-cement_step-10.mp3" id="16_qucqc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkpy8"]
 size = Vector2(30, 17)
@@ -44,22 +55,10 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimationPlayer/AudioStreamPlayer2D:stream")
+tracks/2/path = NodePath("AnimationPlayer/AudioStreamPlayer2D:playing")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [null]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("AnimationPlayer/AudioStreamPlayer2D:playing")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -132,41 +131,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimationPlayer/AudioStreamPlayer2D:stream")
+tracks/1/path = NodePath("AnimationPlayer/AudioStreamPlayer2D:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("5_s4jxa")]
-}
-tracks/2/type = "audio"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("AnimationPlayer/AudioStreamPlayer2D")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": null
-}],
-"times": PackedFloat32Array(0.5)
-}
-tracks/2/use_blend = true
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("AnimationPlayer/AudioStreamPlayer2D:playing")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0.5),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"values": [true, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g2vtq"]
@@ -176,6 +148,21 @@ _data = {
 &"idle": SubResource("Animation_hp4bs"),
 &"walk": SubResource("Animation_ct4mp")
 }
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_f1574"]
+streams_count = 12
+stream_0/stream = ExtResource("5_bup7g")
+stream_1/stream = ExtResource("6_4ja17")
+stream_2/stream = ExtResource("5_s4jxa")
+stream_3/stream = ExtResource("10_iuf2t")
+stream_4/stream = ExtResource("11_jrjdb")
+stream_5/stream = ExtResource("12_kk4ol")
+stream_6/stream = ExtResource("13_4reak")
+stream_7/stream = ExtResource("14_wt23p")
+stream_8/stream = ExtResource("15_k8m7u")
+stream_9/stream = ExtResource("16_qucqc")
+stream_10/stream = ExtResource("7_v4iqv")
+stream_11/stream = ExtResource("8_42h83")
 
 [node name="Player" type="CharacterBody2D" unique_id=1805131256]
 y_sort_enabled = true
@@ -226,7 +213,8 @@ debug_color = Color(0.9266004, 0.2332224, 0.36152965, 0.41960785)
 libraries/ = SubResource("AnimationLibrary_g2vtq")
 autoplay = &"idle"
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AnimationPlayer" unique_id=2109903305]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AnimationPlayer" unique_id=818038788]
+stream = SubResource("AudioStreamRandomizer_f1574")
 
 [connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="damage_taken" from="EntityComponent" to="." method="_on_damage_taken"]

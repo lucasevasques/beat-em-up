@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://clpcom1m2qkx0" path="res://icon.svg" id="1_xo3ru"]
 [ext_resource type="Texture2D" uid="uid://b5nha6w8mtsj1" path="res://asset/fighter_c.png" id="2_ct4mp"]
 [ext_resource type="Script" uid="uid://d0f5612btxi1s" path="res://script/entity_component.gd" id="3_fvtld"]
-[ext_resource type="AudioStream" uid="uid://x40pnekm41qj" path="res://asset/ost-cement_step-03.mp3" id="5_s4jxa"]
+[ext_resource type="AudioStream" uid="uid://x40pnekm41qj" path="res://asset/sfx-cement_step-03.mp3" id="5_s4jxa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkpy8"]
 size = Vector2(30, 17)

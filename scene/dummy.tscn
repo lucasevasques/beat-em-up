@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://bbb63obie4sb0" path="res://script/dummy.gd" id="1_mtq4m"]
 [ext_resource type="Texture2D" uid="uid://clpcom1m2qkx0" path="res://icon.svg" id="1_rdt0c"]
 [ext_resource type="Script" uid="uid://d0f5612btxi1s" path="res://script/entity_component.gd" id="2_nljr0"]
+[ext_resource type="Texture2D" uid="uid://dkyvhsq75flga" path="res://asset/enemy_f.png" id="2_qh2oe"]
 [ext_resource type="AudioStream" uid="uid://b7kd4phvyjpob" path="res://asset/hit01.sfxr" id="4_8fkih"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nljr0"]
 size = Vector2(30, 17)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0yc80"]
-size = Vector2(60, 33)
+size = Vector2(60, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkpy8"]
+size = Vector2(32, 20)
 
 [sub_resource type="Curve" id="Curve_qh2oe"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -46,6 +48,91 @@ random_pitch = 1.122462
 streams_count = 1
 stream_0/stream = ExtResource("4_8fkih")
 
+[sub_resource type="Animation" id="Animation_tk6c3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D/FighterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HurtBox/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_8fkih"]
+resource_name = "attack"
+length = 0.6250125
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D/FighterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HurtBox/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_qh2oe"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_yhc6u"]
+resource_name = "walk"
+length = 1.0000125
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D/FighterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tk6c3"]
+_data = {
+&"RESET": SubResource("Animation_tk6c3"),
+&"attack": SubResource("Animation_8fkih"),
+&"idle": SubResource("Animation_qh2oe"),
+&"walk": SubResource("Animation_yhc6u")
+}
+
 [node name="Dummy" type="CharacterBody2D" unique_id=1733696945]
 y_sort_enabled = true
 collision_layer = 4
@@ -56,17 +143,18 @@ script = ExtResource("1_mtq4m")
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_nljr0")
 
-[node name="Icon" type="Sprite2D" parent="CollisionShape2D" unique_id=35226505]
+[node name="FighterSprite" type="Sprite2D" parent="CollisionShape2D" unique_id=35226505]
 position = Vector2(1.4210855e-14, -60)
-scale = Vector2(0.390125, 1.0664063)
-texture = ExtResource("1_rdt0c")
+texture = ExtResource("2_qh2oe")
+hframes = 8
+vframes = 4
 
 [node name="HitBox" type="Area2D" parent="." unique_id=472854885]
 collision_layer = 4
 collision_mask = 66
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1584118507]
-position = Vector2(0, -79)
+position = Vector2(0, -69)
 shape = SubResource("RectangleShape2D_0yc80")
 debug_color = Color(0.9266004, 0.2332224, 0.36152965, 0.41960785)
 
@@ -83,7 +171,7 @@ collision_layer = 5
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=243167583]
-position = Vector2(44, -70)
+position = Vector2(73, -78)
 shape = SubResource("RectangleShape2D_wkpy8")
 debug_color = Color(0.30588236, 0.62352943, 0.20392157, 0.41960785)
 
@@ -96,10 +184,12 @@ randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_0yc80")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1741722047]
-debug_enabled = true
 
 [node name="SFXHit" type="AudioStreamPlayer2D" parent="." unique_id=56620484]
 stream = SubResource("AudioStreamRandomizer_qh2oe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=34915738]
+libraries/ = SubResource("AnimationLibrary_tk6c3")
 
 [connection signal="damage_taken" from="EntityComponent" to="." method="_on_damage_taken"]
 [connection signal="entity_died" from="EntityComponent" to="." method="_on_entity_died"]

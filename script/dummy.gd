@@ -1,19 +1,23 @@
 class_name Enemy
 extends CharacterBody2D
 
+enum State {IDLE, WALK, ATTACK}
+
 @onready var hurtbox_shape: CollisionShape2D = $HurtBox/CollisionShape2D
+@export var stop_distance: float = 50.0
+
+@onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+@onready var icon: Sprite2D = $CollisionShape2D/FighterSprite
+@onready var hitbox: Area2D = $HitBox
+@onready var hurtbox: Area2D = $HurtBox
+@onready var sfx_hit: AudioStreamPlayer2D = $SFXHit
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var player: CharacterBody2D
 var is_player_available: bool = false
 
 var target_acquired_elapsed: float = 0
-@export var stop_distance: float = 50.0
-
-@onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
-@onready var icon: Sprite2D = $CollisionShape2D/Icon
-@onready var hitbox: Area2D = $HitBox
-@onready var hurtbox: Area2D = $HurtBox
-@onready var sfx_hit: AudioStreamPlayer2D = $SFXHit
+var current_state: State = State.IDLE
 
 
 func _ready() -> void:
@@ -26,33 +30,36 @@ func _physics_process(delta: float) -> void:
 	if is_player_available == false:
 		return
 	
-		
 	if target_acquired_elapsed > 1:
 		nav_agent.target_position = player.global_position
 		target_acquired_elapsed = 0
 			
-	
 	var next_position: Vector2 = nav_agent.get_next_path_position()
-	velocity = global_position.direction_to(next_position) * 50
+	if current_state == State.WALK:
+		velocity = global_position.direction_to(next_position) * 50
+	
 	
 	var distance = global_position.distance_to(nav_agent.target_position)
 	if distance <= 50:
+		if current_state != State.ATTACK:
+			change_state(State.ATTACK)
 		velocity = Vector2.ZERO
-	
-		
+	else:
+		if current_state == State.IDLE:
+			change_state(State.WALK)
 	move_and_slide()
 	
 	target_acquired_elapsed += delta
 	
 	if abs(velocity.x) > 0.1:
-				icon.flip_h = velocity.x < 0
-				
-				if icon.flip_h == true:
-					hurtbox.scale.x = -1
-					hitbox.scale.x = -1
-				else :
-					hurtbox.scale.x = 1
-					hitbox.scale.x = 1
+		icon.flip_h = velocity.x < 0
+		
+		if icon.flip_h == true:
+			hurtbox.scale.x = -1
+			hitbox.scale.x = -1
+		else :
+			hurtbox.scale.x = 1
+			hitbox.scale.x = 1
 
 
 
@@ -90,7 +97,22 @@ func dead_feedback() -> void:
 	var tween: Tween = create_tween()
 	tween.set_loops(5)
 	tween.tween_property(self, "modulate",Color.WHITE,0.2).from(Color(0.0, 0.0, 0.0, 0.0))
-	
+
+
+func change_state(state: State) -> void:
+	match state:
+		State.IDLE:
+			current_state = State.IDLE
+			animation_player.play("idle")
+		State.WALK:
+			current_state = State.WALK
+			animation_player.play("walk")
+		State.ATTACK:
+			current_state = State.ATTACK
+			animation_player.play("attack")
+			await animation_player.animation_finished
+			current_state = State.IDLE
+			animation_player.play("idle")
 
 
 func _on_damage_taken() -> void:

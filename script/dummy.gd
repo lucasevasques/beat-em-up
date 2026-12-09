@@ -104,9 +104,9 @@ func change_state(state: State) -> void:
 		State.ATTACK:
 			current_state = State.ATTACK
 			animation_player.play("attack")
-			#await animation_player.animation_finished
-			#current_state = State.IDLE
-			#animation_player.play("idle")
+			await animation_player.animation_finished
+			current_state = State.IDLE
+			animation_player.play("idle")
 		State.DEATH:
 			current_state = State.DEATH
 			animation_player.stop()

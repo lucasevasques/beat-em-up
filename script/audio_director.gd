@@ -5,8 +5,9 @@ extends Node
 
 
 func _ready() -> void:
-	if start_fade == true:
-		fade(0.3, 5)
+	pass
+	#if start_fade == true:
+		#fade(0.3, 5)
 
 
 #func _unhandled_input(event: InputEvent) -> void:

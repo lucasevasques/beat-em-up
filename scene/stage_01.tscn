@@ -242,28 +242,33 @@ position = Vector2(-18, -232.25)
 shape = SubResource("RectangleShape2D_38am5")
 
 [node name="SpawnManager" type="Node2D" parent="." unique_id=1567522163]
+y_sort_enabled = true
 script = ExtResource("4_4bhka")
 metadata/_custom_type_script = "uid://nvy7f00wskm5"
 
 [node name="SpawnPoint" type="Marker2D" parent="SpawnManager" unique_id=328721966]
+y_sort_enabled = true
 position = Vector2(1231, 318)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint2" type="Marker2D" parent="SpawnManager" unique_id=1207245992]
+y_sort_enabled = true
 position = Vector2(1232, 358)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint3" type="Marker2D" parent="SpawnManager" unique_id=105942381]
+y_sort_enabled = true
 position = Vector2(2013, 290)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint4" type="Marker2D" parent="SpawnManager" unique_id=20547856]
+y_sort_enabled = true
 position = Vector2(2519, 305)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -271,6 +276,7 @@ horde = 1
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint5" type="Marker2D" parent="SpawnManager" unique_id=365325674]
+y_sort_enabled = true
 position = Vector2(2516, 361)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -278,6 +284,7 @@ horde = 1
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint6" type="Marker2D" parent="SpawnManager" unique_id=1608730847]
+y_sort_enabled = true
 position = Vector2(3281, 363)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -285,6 +292,7 @@ horde = 1
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint7" type="Marker2D" parent="SpawnManager" unique_id=1639341242]
+y_sort_enabled = true
 position = Vector2(3279, 298)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -292,6 +300,7 @@ horde = 1
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint8" type="Marker2D" parent="SpawnManager" unique_id=1606158165]
+y_sort_enabled = true
 position = Vector2(3814, 374)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -299,6 +308,7 @@ horde = 2
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint9" type="Marker2D" parent="SpawnManager" unique_id=1126383998]
+y_sort_enabled = true
 position = Vector2(3815, 322)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -306,6 +316,7 @@ horde = 2
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint10" type="Marker2D" parent="SpawnManager" unique_id=384817053]
+y_sort_enabled = true
 position = Vector2(4559, 365)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -313,6 +324,7 @@ horde = 2
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint11" type="Marker2D" parent="SpawnManager" unique_id=573627753]
+y_sort_enabled = true
 position = Vector2(4558, 306)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -320,6 +332,7 @@ horde = 2
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint12" type="Marker2D" parent="SpawnManager" unique_id=1300645837]
+y_sort_enabled = true
 position = Vector2(5084, 285)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")
@@ -327,6 +340,7 @@ horde = 3
 metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="SpawnPoint13" type="Marker2D" parent="SpawnManager" unique_id=821762450]
+y_sort_enabled = true
 position = Vector2(5082, 332)
 script = ExtResource("5_y7mkv")
 entity_scene = ExtResource("7_ms7ke")

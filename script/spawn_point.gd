@@ -11,3 +11,6 @@ func spawn() -> void:
 	var entity: Node2D = entity_scene.instantiate()
 	add_child(entity)
 	entity.tree_exited.connect(entity_destroyed.emit)
+
+func _ready() -> void:
+	y_sort_enabled = true

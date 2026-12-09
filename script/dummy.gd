@@ -1,7 +1,7 @@
 class_name Enemy
 extends CharacterBody2D
 
-enum State {IDLE, WALK, ATTACK}
+enum State {IDLE, WALK, ATTACK, DEATH}
 
 @onready var hurtbox_shape: CollisionShape2D = $HurtBox/CollisionShape2D
 @export var stop_distance: float = 50.0
@@ -27,7 +27,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if is_player_available == false:
+	if is_player_available == false or current_state == State.DEATH:
 		return
 	
 	if target_acquired_elapsed > 1:
@@ -74,15 +74,8 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 
 func _on_entity_died() -> void:
-	var tween: Tween = create_tween()
-	
-	tween.set_parallel(true)
-	tween.tween_property(self, "scale", Vector2.ZERO, 1.0)
-	tween.tween_property(self, "modulate:a", 0.0, 1.0)
-	
-	dead_feedback()
-	await tween.finished
-	queue_free()
+	if current_state != State.DEATH:
+		change_state(State.DEATH)
 	
 func hit_feedback() -> void:
 	sfx_hit.play()
@@ -100,6 +93,7 @@ func dead_feedback() -> void:
 
 
 func change_state(state: State) -> void:
+	print("current: ", current_state, " new state: ", state)
 	match state:
 		State.IDLE:
 			current_state = State.IDLE
@@ -110,9 +104,23 @@ func change_state(state: State) -> void:
 		State.ATTACK:
 			current_state = State.ATTACK
 			animation_player.play("attack")
+			#await animation_player.animation_finished
+			#current_state = State.IDLE
+			#animation_player.play("idle")
+		State.DEATH:
+			current_state = State.DEATH
+			animation_player.stop()
+			animation_player.play("death")
+	
+			var tween: Tween = create_tween()
+	
+			#tween.set_parallel(true)
+			#tween.tween_property(self, "scale", Vector2.ZERO, 1.0)
+			#tween.tween_property(self, "modulate:a", 0.0, 1.0)
+			
+			dead_feedback()
 			await animation_player.animation_finished
-			current_state = State.IDLE
-			animation_player.play("idle")
+			queue_free()
 
 
 func _on_damage_taken() -> void:

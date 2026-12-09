@@ -49,7 +49,7 @@ func handle_move(delta: float) -> void:
 			has_changed = true
 		
 		
-	print(camera_target.progress, stop_positions[stop_index])
+	#print(camera_target.progress, stop_positions[stop_index])
 	if camera_target.progress >= stop_positions[stop_index]:
 		current_state = CameraState.STOP
 		stopped.emit()

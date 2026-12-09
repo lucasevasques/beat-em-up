@@ -90,7 +90,7 @@ func _on_player_requested(enemy: Enemy) -> void:
 
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
-	EventBus.attacked.emit(self, area, 10)
+	EventBus.attacked.emit(self, area, 100)
 
 func died() -> void:
 	pass

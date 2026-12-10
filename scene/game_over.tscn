@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dgmln4ex5it6m"]
+
+[ext_resource type="Script" uid="uid://cnaoc8tur6lcm" path="res://script/game_over.gd" id="1_8uq5u"]
+
+[node name="GameOver" type="Control" unique_id=643586042]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8uq5u")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1016578785]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.5
+offset_right = 45.5
+offset_bottom = 40.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[font_size=40][wave]Game Over"
+fit_content = true
+autowrap_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2000805673]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Restart" type="Button" parent="VBoxContainer" unique_id=2047451022]
+layout_mode = 2
+text = "Recomeçar"
+
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=962884111]
+layout_mode = 2
+text = "Sair"
+
+[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_sair_pressed"]

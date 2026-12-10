@@ -6,6 +6,7 @@ enum State {
 	ATTACK,
 	JUMP,
 	DEATH,
+	DAMAGE,
 }
 
 @export var speed: float = 300
@@ -60,7 +61,20 @@ func _physics_process(delta: float) -> void:
 		State.ATTACK:
 			pass
 		State.DEATH:
+			current_state = State.DEATH
+			animation_player.play("death")
+			#dead_feedback()
+			await animation_player.animation_finished
+			#queue_free()
+			
+			#get_tree().change_scene_to_file("res://scene/game_over.tscn")
+			
+		State.DAMAGE:
 			pass
+			#current_state = State.DAMAGE
+			#animation_player.play("damage")
+			#animation_player.animation_finished
+			#current_state = State.IDLE
 		_:
 			pass
 	
@@ -107,3 +121,15 @@ func hit_feedback() -> void:
 
 func _on_damage_taken() -> void:
 	hit_feedback()
+	#current_state = State.DAMAGE
+
+
+func _on_entity_died() -> void:
+	if current_state != State.DEATH:
+		current_state = State.DEATH
+		
+
+func dead_feedback() -> void:
+	var tween: Tween = create_tween()
+	tween.set_loops(5)
+	tween.tween_property(self, "modulate",Color.WHITE,0.2).from(Color(0.0, 0.0, 0.0, 0.0))

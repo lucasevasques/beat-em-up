@@ -8,18 +8,33 @@ extends State
 
 
 func enter() -> void:
-	
-	if abs(bb.body.velocity.x) > 0.1:
-		fighter_sprite.flip_h = bb.body.velocity.x < 0
-		
-		if fighter_sprite.flip_h == true:
-			hurtbox.scale.x = -1
-			hitbox.scale.x = -1
-		else :
-			hurtbox.scale.x = 1
-			hitbox.scale.x = 1
+	if bb.is_player:
+		if abs(bb.body.velocity.x) > 0.1:
+			fighter_sprite.flip_h = bb.body.velocity.x < 0
 			
-	bb.body.velocity = Vector2.ZERO
-	bb.animation_player.play("attack")
-	await bb.animation_player.animation_finished
-	exited.emit($"../Idle")
+			if fighter_sprite.flip_h == true:
+				hurtbox.scale.x = -1
+				hitbox.scale.x = -1
+			else :
+				hurtbox.scale.x = 1
+				hitbox.scale.x = 1
+				
+		bb.body.velocity = Vector2.ZERO
+		bb.animation_player.play("attack")
+		await bb.animation_player.animation_finished
+		exited.emit($"../Idle")
+	else:
+		if abs(bb.body.velocity.x) > 0.1:
+			bb.body.icon.flip_h = bb.body.velocity.x < 0
+		
+			if bb.body.icon.flip_h == true:
+				hurtbox.scale.x = -1
+				hitbox.scale.x = -1
+			else :
+				hurtbox.scale.x = 1
+				hitbox.scale.x = 1
+				
+			bb.body.velocity = Vector2.ZERO
+			bb.animation_player.play("attack")
+			await bb.animation_player.animation_finished
+			exited.emit($"../Idle")

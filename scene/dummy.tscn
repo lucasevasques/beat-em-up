@@ -5,6 +5,11 @@
 [ext_resource type="Script" uid="uid://d0f5612btxi1s" path="res://script/entity_component.gd" id="2_nljr0"]
 [ext_resource type="Texture2D" uid="uid://dkyvhsq75flga" path="res://asset/enemy_f.png" id="2_qh2oe"]
 [ext_resource type="AudioStream" uid="uid://b7kd4phvyjpob" path="res://asset/hit01.sfxr" id="4_8fkih"]
+[ext_resource type="Script" uid="uid://bql0621svwuxb" path="res://script/state_machine.gd" id="6_tk6c3"]
+[ext_resource type="Script" uid="uid://2niuk3o64uu0" path="res://script/player_blackboard.gd" id="7_nq7db"]
+[ext_resource type="Script" uid="uid://daskbmx3ugags" path="res://script/state_idle.gd" id="7_rkaoa"]
+[ext_resource type="Script" uid="uid://8hth4cwj1rqp" path="res://script/state_attack.gd" id="7_w4gf6"]
+[ext_resource type="Script" uid="uid://drm4ulv87mrl3" path="res://script/state_walk.gd" id="9_prvnk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nljr0"]
 size = Vector2(30, 17)
@@ -211,6 +216,29 @@ stream = SubResource("AudioStreamRandomizer_qh2oe")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=34915738]
 libraries/ = SubResource("AnimationLibrary_tk6c3")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1140009254 node_paths=PackedStringArray("current_state")]
+script = ExtResource("6_tk6c3")
+current_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1926282948 node_paths=PackedStringArray("bb")]
+script = ExtResource("7_rkaoa")
+bb = NodePath("../../Blackboard")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1043003535 node_paths=PackedStringArray("bb")]
+script = ExtResource("7_w4gf6")
+bb = NodePath("../../Blackboard")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=603635790 node_paths=PackedStringArray("bb")]
+script = ExtResource("9_prvnk")
+bb = NodePath("../../Blackboard")
+
+[node name="Damage" type="Node" parent="StateMachine" unique_id=1879325814]
+
+[node name="Death" type="Node" parent="StateMachine" unique_id=772053120]
+
+[node name="Blackboard" type="Node" parent="." unique_id=729679255]
+script = ExtResource("7_nq7db")
 
 [connection signal="damage_taken" from="EntityComponent" to="." method="_on_damage_taken"]
 [connection signal="entity_died" from="EntityComponent" to="." method="_on_entity_died"]

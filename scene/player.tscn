@@ -288,6 +288,7 @@ bb = NodePath("../../Blackboard")
 
 [node name="Blackboard" type="Node" parent="." unique_id=625000621 node_paths=PackedStringArray("body", "animation_player")]
 script = ExtResource("23_4reak")
+is_player = true
 body = NodePath("..")
 animation_player = NodePath("../AnimationPlayer")
 

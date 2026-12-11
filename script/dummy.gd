@@ -12,56 +12,19 @@ enum State {IDLE, WALK, ATTACK, DEATH}
 @onready var hurtbox: Area2D = $HurtBox
 @onready var sfx_hit: AudioStreamPlayer2D = $SFXHit
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var state_machine: StateMachine = $StateMachine
 
 var player: CharacterBody2D
 var is_player_available: bool = false
 
-var target_acquired_elapsed: float = 0
-var current_state: State = State.IDLE
+@export var target_acquired_elapsed: float = 0
+
 
 
 func _ready() -> void:
 	await  get_tree().physics_frame
 	EventBus.player_requested.emit(self)
 	is_player_available = true
-
-
-func _physics_process(delta: float) -> void:
-	if is_player_available == false or current_state == State.DEATH:
-		return
-	
-	if target_acquired_elapsed > 1:
-		nav_agent.target_position = player.global_position
-		target_acquired_elapsed = 0
-			
-	var next_position: Vector2 = nav_agent.get_next_path_position()
-	if current_state == State.WALK:
-		velocity = global_position.direction_to(next_position) * 50
-	
-	
-	var distance = global_position.distance_to(nav_agent.target_position)
-	if distance <= 50:
-		if current_state != State.ATTACK:
-			change_state(State.ATTACK)
-		velocity = Vector2.ZERO
-	else:
-		if current_state == State.IDLE:
-			change_state(State.WALK)
-	move_and_slide()
-	
-	target_acquired_elapsed += delta
-	
-	if abs(velocity.x) > 0.1:
-		icon.flip_h = velocity.x < 0
-		
-		if icon.flip_h == true:
-			hurtbox.scale.x = -1
-			hitbox.scale.x = -1
-		else :
-			hurtbox.scale.x = 1
-			hitbox.scale.x = 1
-
-
 
 func attack() -> void:
 	hurtbox_shape.disabled
@@ -74,8 +37,7 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 
 func _on_entity_died() -> void:
-	if current_state != State.DEATH:
-		change_state(State.DEATH)
+	state_machine.change_state($StateMachine/Death)
 	
 func hit_feedback() -> void:
 	sfx_hit.play()

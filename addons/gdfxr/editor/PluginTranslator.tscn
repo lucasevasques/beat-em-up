@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://cewvefxbttrds"]
+[gd_scene format=3 uid="uid://cewvefxbttrds"]
 
-[ext_resource type="Script" path="res://addons/gdfxr/editor/PluginTranslator.gd" id="1"]
+[ext_resource type="Script" uid="uid://bf24kjbb5m54l" path="res://addons/gdfxr/editor/PluginTranslator.gd" id="1"]
 
-[node name="PluginTranslator" type="Node"]
+[node name="PluginTranslator" type="Node" unique_id=491462972]
 script = ExtResource("1")

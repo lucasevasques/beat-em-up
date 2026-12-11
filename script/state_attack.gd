@@ -1,0 +1,25 @@
+extends State
+
+@onready var fighter_sprite: Sprite2D = $"../../CollisionShape2D/FighterSprite"
+@onready var hurtbox: Area2D = $"../../Hurtbox"
+@onready var collision_shape_2d: CollisionShape2D = $"../../Hurtbox/CollisionShape2D"
+@onready var hitbox: Area2D = $"../../HitBox"
+@onready var collision_shape: CollisionShape2D = $"../../HitBox/CollisionShape2D"
+
+
+func enter() -> void:
+	
+	if abs(bb.body.velocity.x) > 0.1:
+		fighter_sprite.flip_h = bb.body.velocity.x < 0
+		
+		if fighter_sprite.flip_h == true:
+			hurtbox.scale.x = -1
+			hitbox.scale.x = -1
+		else :
+			hurtbox.scale.x = 1
+			hitbox.scale.x = 1
+			
+	bb.body.velocity = Vector2.ZERO
+	bb.animation_player.play("attack")
+	await bb.animation_player.animation_finished
+	exited.emit($"../Idle")

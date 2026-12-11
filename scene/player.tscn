@@ -16,6 +16,13 @@
 [ext_resource type="AudioStream" uid="uid://ba26xnximq5rm" path="res://asset/sfx-cement_step-08.mp3" id="14_wt23p"]
 [ext_resource type="AudioStream" uid="uid://cilslc6jk8jhd" path="res://asset/sfx-cement_step-09.mp3" id="15_k8m7u"]
 [ext_resource type="AudioStream" uid="uid://bbotdog2o4h1p" path="res://asset/sfx-cement_step-10.mp3" id="16_qucqc"]
+[ext_resource type="Script" uid="uid://bql0621svwuxb" path="res://script/state_machine.gd" id="17_4ja17"]
+[ext_resource type="Script" uid="uid://drm4ulv87mrl3" path="res://script/state_walk.gd" id="18_42h83"]
+[ext_resource type="Script" uid="uid://daskbmx3ugags" path="res://script/state_idle.gd" id="18_iuf2t"]
+[ext_resource type="Script" uid="uid://8hth4cwj1rqp" path="res://script/state_attack.gd" id="19_iuf2t"]
+[ext_resource type="Script" uid="uid://dxolg7px04by8" path="res://script/state_damage.gd" id="21_jrjdb"]
+[ext_resource type="Script" uid="uid://c5ry6k8kajbvx" path="res://script/state_death.gd" id="21_kk4ol"]
+[ext_resource type="Script" uid="uid://2niuk3o64uu0" path="res://script/player_blackboard.gd" id="23_4reak"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkpy8"]
 size = Vector2(30, 17)
@@ -96,7 +103,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_bup7g"]
 resource_name = "damage"
-length = 0.2500125
+length = 0.1250125
 step = 0.125
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -105,10 +112,10 @@ tracks/0/path = NodePath("CollisionShape2D/FighterSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [24, 25]
+"values": [24]
 }
 
 [sub_resource type="Animation" id="Animation_4ja17"]
@@ -253,6 +260,36 @@ autoplay = &"idle"
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AnimationPlayer" unique_id=818038788]
 stream = SubResource("AudioStreamRandomizer_f1574")
 bus = &"SoundEffects"
+
+[node name="StateMachine" type="Node" parent="." unique_id=2006911116]
+script = ExtResource("17_4ja17")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1405772471 node_paths=PackedStringArray("bb")]
+script = ExtResource("18_iuf2t")
+bb = NodePath("../../Blackboard")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=250974730 node_paths=PackedStringArray("bb")]
+script = ExtResource("18_42h83")
+bb = NodePath("../../Blackboard")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1006924301 node_paths=PackedStringArray("bb")]
+script = ExtResource("19_iuf2t")
+bb = NodePath("../../Blackboard")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1966519791]
+
+[node name="Death" type="Node" parent="StateMachine" unique_id=1353351723 node_paths=PackedStringArray("bb")]
+script = ExtResource("21_kk4ol")
+bb = NodePath("../../Blackboard")
+
+[node name="Damage" type="Node" parent="StateMachine" unique_id=1831625569 node_paths=PackedStringArray("bb")]
+script = ExtResource("21_jrjdb")
+bb = NodePath("../../Blackboard")
+
+[node name="Blackboard" type="Node" parent="." unique_id=625000621 node_paths=PackedStringArray("body", "animation_player")]
+script = ExtResource("23_4reak")
+body = NodePath("..")
+animation_player = NodePath("../AnimationPlayer")
 
 [connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="damage_taken" from="EntityComponent" to="." method="_on_damage_taken"]

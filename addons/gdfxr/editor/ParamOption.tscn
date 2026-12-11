@@ -1,29 +1,29 @@
-[gd_scene load_steps=3 format=3 uid="uid://b8wt6fq8w6mxc"]
+[gd_scene format=3 uid="uid://b8wt6fq8w6mxc"]
 
-[ext_resource type="Script" path="res://addons/gdfxr/editor/ParamOption.gd" id="1"]
-[ext_resource type="Script" path="res://addons/gdfxr/editor/EditorIconButton.gd" id="2"]
+[ext_resource type="Script" uid="uid://cb54g36inlv5m" path="res://addons/gdfxr/editor/ParamOption.gd" id="1"]
+[ext_resource type="Script" uid="uid://cv27k48k0h36n" path="res://addons/gdfxr/editor/EditorIconButton.gd" id="2"]
 
-[node name="WaveformOption" type="HBoxContainer"]
+[node name="WaveformOption" type="HBoxContainer" unique_id=1730617343]
 offset_right = 253.0
 offset_bottom = 40.0
 pivot_offset = Vector2(41, -65)
 size_flags_horizontal = 3
 script = ExtResource("1")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=2044667224]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Waveform"
 horizontal_alignment = 2
 
-[node name="OptionButton" type="OptionButton" parent="."]
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1070887695]
 custom_minimum_size = Vector2(105, 0)
 layout_mode = 2
 size_flags_vertical = 4
 clip_text = true
 
-[node name="Reset" type="Button" parent="."]
+[node name="Reset" type="Button" parent="." unique_id=834021100]
 layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0

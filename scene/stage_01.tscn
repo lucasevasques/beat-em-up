@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cjor3g6qv7fay" path="res://asset/cross.png" id="8_bbgct"]
 [ext_resource type="Script" uid="uid://bqcu4d15x0y4i" path="res://script/health_display_component.gd" id="9_efu7w"]
 [ext_resource type="Texture2D" uid="uid://cxm0w3u1yr61u" path="res://asset/go_arrow.png" id="10_bedbv"]
+[ext_resource type="PackedScene" uid="uid://dgmln4ex5it6m" path="res://scene/game_over.tscn" id="10_w2e37"]
 [ext_resource type="Script" uid="uid://pommjrrrogxi" path="res://script/go_arrow.gd" id="11_0peum"]
 [ext_resource type="FontFile" uid="uid://c3msjjeykfty1" path="res://asset/font-silkscreen_regular.ttf" id="11_w2e37"]
 [ext_resource type="AudioStream" uid="uid://ciccouq73ym2d" path="res://asset/go.sfxr" id="12_w2e37"]
@@ -349,6 +350,8 @@ metadata/_custom_type_script = "uid://x32dpd04usv"
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=177494322]
 
+[node name="GameOver" parent="HUD" unique_id=643586042 instance=ExtResource("10_w2e37")]
+
 [node name="EnemyPanel" type="PanelContainer" parent="HUD" unique_id=1555112002]
 anchors_preset = 1
 anchor_left = 1.0
@@ -483,6 +486,7 @@ stream = ExtResource("12_w2e37")
 script = ExtResource("13_ro27w")
 
 [connection signal="move_requested" from="." to="CameraPath" method="_on_move_requested"]
+[connection signal="died" from="Player" to="HUD/GameOver" method="_on_player_died"]
 [connection signal="changed" from="CameraPath" to="HUD/GoArrow" method="_on_camera_path_changed"]
 [connection signal="moved" from="CameraPath" to="HUD/GoArrow" method="_on_camera_path_moved"]
 [connection signal="stopped" from="CameraPath" to="SpawnManager" method="_on_camera_path_stopped"]

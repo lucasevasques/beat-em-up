@@ -1,11 +1,8 @@
 extends State
 
-
-
 func enter() -> void:
-	print(bb.body.name, " IDLE enter")
 	bb.animation_player.play("idle")
-	print(bb.body.name, " IDLE tocando: ", bb.animation_player.current_animation)
+
 
 func tick(_delta: float) -> void:
 	if bb.is_player:

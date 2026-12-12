@@ -1,20 +1,17 @@
 extends State
 
-
+@onready var hurtbox_shape: CollisionShape2D = $"../../HurtBox/CollisionShape2D"
 
 func enter() -> void:
-	
-	#bb.animation_player.play("damage")
-	#await bb.animation_player.animation_finished
-	#exited.emit($"../Idle")
-	print(bb.body.name, " DAMAGE: entrou")
-	bb.body.velocity = Vector2.ZERO
+	hurtbox_shape.set_deferred("disabled", true)
+	bb.animation_player.play("damage")
+	bb.animation_player.animation_finished.connect(_on_finished, CONNECT_ONE_SHOT)
 
-	if bb.animation_player.has_animation("damage"):
-		bb.animation_player.play("damage")
-		await bb.animation_player.animation_finished
-	else:
-		await get_tree().create_timer(0.3).timeout
+func exit() -> void:
+	var ap = bb.animation_player
+	if ap.animation_finished.is_connected(_on_finished):
+		ap.animation_finished.disconnect(_on_finished)
 
-	print(bb.body.name, " DAMAGE: terminou")
-	exited.emit($"../Idle")
+func _on_finished(anim_name: StringName) -> void:
+	if anim_name == &"damage":
+		exited.emit($"../Idle")

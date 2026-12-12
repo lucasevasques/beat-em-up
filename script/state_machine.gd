@@ -5,7 +5,6 @@ extends Node
 
 
 func _ready() -> void:
-	print(get_parent().name, " StateMachine iniciou com: ", current_state)
 	enter(current_state)
 	
 	
@@ -20,14 +19,15 @@ func _physics_process(_delta: float) -> void:
 		
 
 func _on_state_changed(new_state: State) -> void:
-	print(get_parent().name, " -> ", new_state.name)
+	if current_state and current_state.name == "Death":
+		return
 	current_state = new_state
 	new_state.exited.connect(_on_state_changed, CONNECT_ONE_SHOT)
 	new_state.enter()
 	
 
 func change_state(new_state: State) -> void:
-	print(get_parent().name, " -> ", new_state.name)
 	current_state.exit()
 	current_state = new_state
 	current_state.enter()
+	new_state.exited.connect(_on_state_changed, CONNECT_ONE_SHOT)

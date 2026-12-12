@@ -54,8 +54,8 @@ func tick(_delta: float) -> void:
 		bb.animation_player.play("walk")
 		bb.body.move_and_slide()
 
-		var distance = body.global_position.distance_to(body.nav_agent.target_position)
-		if distance <= 50:
+		var distance = bb.body.global_position.distance_to(bb.body.player.global_position)
+		if distance <= 70:
 			body.velocity = Vector2.ZERO
 			if body.can_attack:
 				exited.emit($"../Attack")

@@ -8,7 +8,6 @@ extends State
 
 
 func enter() -> void:
-	print(bb.body.name, " ATTACK: entrou")
 
 	if bb.is_player:
 		if abs(bb.body.velocity.x) > 0.1:
@@ -26,8 +25,6 @@ func enter() -> void:
 		await bb.animation_player.animation_finished
 		exited.emit($"../Idle")
 	else:
-		
-		bb.body.can_attack = false
 
 		if abs(bb.body.velocity.x) > 0.1:
 			bb.body.icon.flip_h = bb.body.velocity.x < 0
@@ -42,6 +39,3 @@ func enter() -> void:
 		bb.animation_player.play("attack")
 		await bb.animation_player.animation_finished
 		exited.emit($"../Idle")
-
-		await get_tree().create_timer(1.0).timeout
-		bb.body.can_attack = true

@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://daskbmx3ugags" path="res://script/state_idle.gd" id="7_rkaoa"]
 [ext_resource type="Script" uid="uid://8hth4cwj1rqp" path="res://script/state_attack.gd" id="7_w4gf6"]
 [ext_resource type="Script" uid="uid://drm4ulv87mrl3" path="res://script/state_walk.gd" id="9_prvnk"]
+[ext_resource type="Script" uid="uid://dxolg7px04by8" path="res://script/state_damage.gd" id="10_4yqf0"]
+[ext_resource type="Script" uid="uid://c5ry6k8kajbvx" path="res://script/state_death.gd" id="11_2vyp6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nljr0"]
 size = Vector2(30, 17)
@@ -233,12 +235,18 @@ bb = NodePath("../../Blackboard")
 script = ExtResource("9_prvnk")
 bb = NodePath("../../Blackboard")
 
-[node name="Damage" type="Node" parent="StateMachine" unique_id=1879325814]
+[node name="Damage" type="Node" parent="StateMachine" unique_id=1879325814 node_paths=PackedStringArray("bb")]
+script = ExtResource("10_4yqf0")
+bb = NodePath("../../Blackboard")
 
-[node name="Death" type="Node" parent="StateMachine" unique_id=772053120]
+[node name="Death" type="Node" parent="StateMachine" unique_id=772053120 node_paths=PackedStringArray("bb")]
+script = ExtResource("11_2vyp6")
+bb = NodePath("../../Blackboard")
 
-[node name="Blackboard" type="Node" parent="." unique_id=729679255]
+[node name="Blackboard" type="Node" parent="." unique_id=729679255 node_paths=PackedStringArray("body", "animation_player")]
 script = ExtResource("7_nq7db")
+body = NodePath("..")
+animation_player = NodePath("../AnimationPlayer")
 
 [connection signal="damage_taken" from="EntityComponent" to="." method="_on_damage_taken"]
 [connection signal="entity_died" from="EntityComponent" to="." method="_on_entity_died"]

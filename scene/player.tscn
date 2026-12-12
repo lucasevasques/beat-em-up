@@ -50,7 +50,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Hurtbox/CollisionShape2D:disabled")
+tracks/1/path = NodePath("HurtBox/CollisionShape2D:disabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -91,7 +91,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Hurtbox/CollisionShape2D:disabled")
+tracks/1/path = NodePath("HurtBox/CollisionShape2D:disabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -224,11 +224,11 @@ texture = ExtResource("2_bup7g")
 hframes = 8
 vframes = 5
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=942250292]
+[node name="HurtBox" type="Area2D" parent="." unique_id=942250292]
 collision_layer = 2
 collision_mask = 29
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1627749085]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1627749085]
 position = Vector2(65, -73)
 shape = SubResource("RectangleShape2D_0yc80")
 debug_color = Color(0.30460805, 0.6239604, 0.20496964, 0.41960785)
@@ -261,8 +261,9 @@ autoplay = &"idle"
 stream = SubResource("AudioStreamRandomizer_f1574")
 bus = &"SoundEffects"
 
-[node name="StateMachine" type="Node" parent="." unique_id=2006911116]
+[node name="StateMachine" type="Node" parent="." unique_id=2006911116 node_paths=PackedStringArray("current_state")]
 script = ExtResource("17_4ja17")
+current_state = NodePath("Idle")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1405772471 node_paths=PackedStringArray("bb")]
 script = ExtResource("18_iuf2t")
@@ -292,6 +293,6 @@ is_player = true
 body = NodePath("..")
 animation_player = NodePath("../AnimationPlayer")
 
-[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="damage_taken" from="EntityComponent" to="." method="_on_damage_taken"]
 [connection signal="entity_died" from="EntityComponent" to="." method="_on_entity_died"]

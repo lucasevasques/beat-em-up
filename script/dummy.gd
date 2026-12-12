@@ -16,6 +16,7 @@ enum State {IDLE, WALK, ATTACK, DEATH}
 
 var player: CharacterBody2D
 var is_player_available: bool = false
+var can_attack: bool = true
 
 @export var target_acquired_elapsed: float = 0
 
@@ -53,36 +54,6 @@ func dead_feedback() -> void:
 	tween.set_loops(5)
 	tween.tween_property(self, "modulate",Color.WHITE,0.2).from(Color(0.0, 0.0, 0.0, 0.0))
 
-
-func change_state(state: State) -> void:
-	print("current: ", current_state, " new state: ", state)
-	match state:
-		State.IDLE:
-			current_state = State.IDLE
-			animation_player.play("idle")
-		State.WALK:
-			current_state = State.WALK
-			animation_player.play("walk")
-		State.ATTACK:
-			current_state = State.ATTACK
-			animation_player.play("attack")
-			await animation_player.animation_finished
-			current_state = State.IDLE
-			animation_player.play("idle")
-		State.DEATH:
-			current_state = State.DEATH
-			animation_player.stop()
-			animation_player.play("death")
-	
-			var tween: Tween = create_tween()
-	
-			#tween.set_parallel(true)
-			#tween.tween_property(self, "scale", Vector2.ZERO, 1.0)
-			#tween.tween_property(self, "modulate:a", 0.0, 1.0)
-			
-			dead_feedback()
-			await animation_player.animation_finished
-			queue_free()
 
 
 func _on_damage_taken() -> void:

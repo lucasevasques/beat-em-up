@@ -1,7 +1,7 @@
 extends State
 
 @onready var fighter_sprite: Sprite2D = $"../../CollisionShape2D/FighterSprite"
-@onready var hurtbox: Area2D = $"../../Hurtbox"
+@onready var hurtbox: Area2D = $"../../HurtBox"
 @onready var hitbox: Area2D = $"../../HitBox"
 
 var input_direction: Vector2 = Vector2.ZERO
@@ -10,18 +10,26 @@ var input_direction: Vector2 = Vector2.ZERO
 
 func tick(_delta: float) -> void:
 	if bb.is_player:
-		var not_moving: bool = is_equal_approx(input_direction.length(),0)
-				
-				
-		if not_moving:
-			bb.animation_player.play("idle")
-		elif bb.animation_player.current_animation != "walk":
-					bb.animation_player.play("walk")
-		
-		bb.body.velocity = input_direction * bb.body.speed
-		
+		input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+
+		if input_direction.length() < 0.1:
+			exited.emit($"../Idle")
+			return
+
 		if Input.is_action_just_pressed("attack"):
 			exited.emit($"../Attack")
+			return
+
+		if bb.animation_player.current_animation != "walk":
+			bb.animation_player.play("walk")
+
+		if abs(input_direction.x) > 0.1:
+			fighter_sprite.flip_h = input_direction.x < 0
+			var side := -1 if fighter_sprite.flip_h else 1
+			hurtbox.scale.x = side
+			hitbox.scale.x = side
+
+		bb.body.velocity = input_direction * bb.body.speed
 		bb.body.move_and_slide()
 		
 	else:
@@ -41,15 +49,16 @@ func tick(_delta: float) -> void:
 		if abs(body.velocity.x) > 0.1:
 			fighter_sprite.flip_h = body.velocity.x < 0
 			var side := -1 if fighter_sprite.flip_h else 1
-			hurtbox.scale.x = side
-			hitbox.scale.x = side
+			bb.body.hurtbox.scale.x = side
+			bb.body.hitbox.scale.x = side
+		bb.animation_player.play("walk")
+		bb.body.move_and_slide()
 
 		var distance = body.global_position.distance_to(body.nav_agent.target_position)
 		if distance <= 50:
 			body.velocity = Vector2.ZERO
-			exited.emit($"../Attack")
+			if body.can_attack:
+				exited.emit($"../Attack")
+			else:
+				exited.emit($"../Idle")
 			return
-
-		if bb.animation_player.current_animation != "walk":
-			bb.animation_player.play("walk")
-		body.move_and_slide()

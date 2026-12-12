@@ -8,8 +8,8 @@ signal died
 
 var input_direction: Vector2 = Vector2.ZERO
 
-@onready var hurtbox_shape: CollisionShape2D = $Hurtbox/CollisionShape2D
-@onready var hurtbox: Area2D = $Hurtbox
+@onready var hurtbox_shape: CollisionShape2D = $HurtBox/CollisionShape2D
+@onready var hurtbox: Area2D = $HurtBox
 @onready var hitbox: Area2D = $HitBox
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var fighter_sprite: Sprite2D = $CollisionShape2D/FighterSprite

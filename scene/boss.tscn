@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://db6m1aoq8gp07"]
+
+[ext_resource type="Texture2D" uid="uid://bn006deefev8g" path="res://asset/character-sprite_boss.png" id="1_0v4cj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_et0im"]
+
+[sub_resource type="Animation" id="Animation_285t0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D/BossSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_fl70q"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D/BossSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [26]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nuwfj"]
+_data = {
+&"RESET": SubResource("Animation_285t0"),
+&"idle": SubResource("Animation_fl70q")
+}
+
+[node name="Boss" type="CharacterBody2D" unique_id=1935604292]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1681766095]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_et0im")
+
+[node name="BossSprite" type="Sprite2D" parent="CollisionShape2D" unique_id=698213529]
+position = Vector2(0, -60)
+texture = ExtResource("1_0v4cj")
+hframes = 8
+vframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1217636983]
+libraries/ = SubResource("AnimationLibrary_nuwfj")

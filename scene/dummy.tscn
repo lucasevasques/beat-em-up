@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cnx6vp3eoxw8f"]
 
 [ext_resource type="Script" uid="uid://bbb63obie4sb0" path="res://script/dummy.gd" id="1_mtq4m"]
-[ext_resource type="Texture2D" uid="uid://clpcom1m2qkx0" path="res://icon.svg" id="1_rdt0c"]
 [ext_resource type="Script" uid="uid://d0f5612btxi1s" path="res://script/entity_component.gd" id="2_nljr0"]
 [ext_resource type="Texture2D" uid="uid://dkyvhsq75flga" path="res://asset/enemy_f.png" id="2_qh2oe"]
+[ext_resource type="Texture2D" uid="uid://bb6kos6v4tqpv" path="res://asset/icons_enemy.png" id="4_4yqf0"]
 [ext_resource type="AudioStream" uid="uid://b7kd4phvyjpob" path="res://asset/hit01.sfxr" id="4_8fkih"]
 [ext_resource type="Script" uid="uid://bql0621svwuxb" path="res://script/state_machine.gd" id="6_tk6c3"]
 [ext_resource type="Script" uid="uid://2niuk3o64uu0" path="res://script/player_blackboard.gd" id="7_nq7db"]
@@ -188,7 +188,7 @@ debug_color = Color(0.9266004, 0.2332224, 0.36152965, 0.41960785)
 [node name="EntityComponent" type="Node" parent="." unique_id=1356778352 node_paths=PackedStringArray("entity_parent", "hitbox") groups=["enemy"]]
 script = ExtResource("2_nljr0")
 entity_name = "Dummy"
-entity_icon = ExtResource("1_rdt0c")
+entity_icon = ExtResource("4_4yqf0")
 entity_parent = NodePath("..")
 hitbox = NodePath("../HitBox")
 metadata/_custom_type_script = "uid://d0f5612btxi1s"
